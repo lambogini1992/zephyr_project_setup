@@ -1,0 +1,98 @@
+mainmenu "T2D Tracker application"
+
+# An application Kconfig replaces Zephyr's default Kconfig root, so import
+# the base tree before declaring the T2D-specific symbols.
+source "Kconfig.zephyr"
+
+menu "T2D Tracker application"
+
+choice T2D_CONSOLE_PORT
+	prompt "Console and shell UART"
+	default T2D_UART_VCOM0
+	help
+	  VCOM0 is wired to UART30 (P1.10 TX, P1.11 RX). VCOM1 is wired
+	  to UART20 (P0.00 TX, P0.01 RX). VCOM1 selection replaces the serial
+	  shell backend and routes printk/stdout output after kernel startup.
+
+config T2D_UART_VCOM0
+	bool "VCOM0 (default)"
+
+config T2D_UART_VCOM1
+	bool "VCOM1"
+
+endchoice
+
+config T2D_WIFI_AUTO_CONNECT
+	bool "Connect to the stored Wi-Fi credential at startup"
+	default y
+	depends on WIFI_CREDENTIALS
+	help
+	  Provision the credential over the serial Wi-Fi shell first. The demo
+	  then issues NET_REQUEST_WIFI_CONNECT_STORED during initialization.
+
+choice T2D_NETWORK_PROTOCOL
+	prompt "UART URL demo transport"
+	default T2D_NETWORK_PROTOCOL_HTTP
+	help
+	  Select the transport used by the `t2d net url <URI>` shell command.
+
+config T2D_NETWORK_PROTOCOL_HTTP
+	bool "HTTP GET"
+	select NET_TCP
+
+config T2D_NETWORK_PROTOCOL_HTTPS
+	bool "HTTPS GET"
+	select MBEDTLS
+	select MBEDTLS_ENABLE_HEAP
+	select MBEDTLS_SSL_SERVER_NAME_INDICATION
+	select NET_SOCKETS_SOCKOPT_TLS
+	select TLS_CREDENTIALS
+	select NET_TCP
+
+config T2D_NETWORK_PROTOCOL_MQTT
+	bool "MQTT publish"
+	select MQTT_LIB
+	select NET_TCP
+
+endchoice
+
+config T2D_TLS_SEC_TAG
+	int "TLS security tag"
+	default 1
+	depends on T2D_NETWORK_PROTOCOL_HTTPS
+	help
+	  The CA certificate for an HTTPS endpoint must be provisioned under this
+	  security tag before issuing the URL command.
+
+if T2D_NETWORK_PROTOCOL_HTTPS
+
+config MBEDTLS_HEAP_SIZE
+	default 65536
+
+endif # T2D_NETWORK_PROTOCOL_HTTPS
+
+config T2D_MQTT_CLIENT_ID
+	string "MQTT client ID"
+	default "t2d-tracker"
+	depends on T2D_NETWORK_PROTOCOL_MQTT
+
+config T2D_BLE_FILTER_DUPLICATES
+	bool "Filter duplicate BLE advertisements"
+	default n
+	help
+	  Disable this to log every received advertising report. Enabling it
+	  lowers LittleFS wear and console traffic.
+
+config T2D_BLE_RECORD_BUFFER_SIZE
+	int "Maximum BLE advertisement log record size"
+	default 640
+	range 128 768
+
+config T2D_UPDATE_FILE_PATH
+	string "LittleFS path of a signed application update"
+	default "/lfs/update/app_update.bin"
+	help
+	  `t2d dfu apply` copies this signed image into MCUboot's raw external
+	  image-1 slot, marks it for a test boot, and reboots.
+
+endmenu

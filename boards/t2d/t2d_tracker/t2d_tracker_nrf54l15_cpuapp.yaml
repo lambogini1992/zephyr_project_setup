@@ -1,0 +1,15 @@
+identifier: t2d_tracker/nrf54l15/cpuapp
+name: T2D Tracker nRF54L15 CPU application
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+sysbuild: true
+ram: 256
+flash: 1524
+supported:
+  - ble
+  - gpio
+  - spi
+  - wifi

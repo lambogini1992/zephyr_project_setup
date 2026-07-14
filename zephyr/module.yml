@@ -1,0 +1,6 @@
+# Keep the SDK checkout at the project-required `sdk-nrf` path while exposing
+# the NCS compatibility aliases in modules/modules.cmake.
+name: t2d-ncs-compat
+build:
+  settings:
+    module_ext_root: .

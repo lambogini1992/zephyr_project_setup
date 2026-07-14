@@ -1,0 +1,7 @@
+# Local west manifest overlay.
+#
+# Add patched dependency declarations here as the project grows. Entries in
+# this file override matching projects imported from sdk-nrf/west.yml.
+manifest:
+  version: "0.13"
+  projects: []

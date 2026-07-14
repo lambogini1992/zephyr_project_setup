@@ -1,0 +1,79 @@
+/*
+ * T2D Tracker pin configuration, derived from Tracker-54L.pdf.
+ */
+
+&pinctrl {
+	uart20_vcom1_default: uart20_vcom1_default {
+		group1 {
+			psels = <NRF_PSEL(UART_TX, 0, 0)>;
+		};
+
+		group2 {
+			psels = <NRF_PSEL(UART_RX, 0, 1)>;
+			bias-pull-up;
+		};
+	};
+
+	uart20_vcom1_sleep: uart20_vcom1_sleep {
+		group1 {
+			psels = <NRF_PSEL(UART_TX, 0, 0)>,
+				<NRF_PSEL(UART_RX, 0, 1)>;
+			low-power-enable;
+		};
+	};
+
+	uart30_vcom0_default: uart30_vcom0_default {
+		group1 {
+			psels = <NRF_PSEL(UART_TX, 1, 10)>;
+		};
+
+		group2 {
+			psels = <NRF_PSEL(UART_RX, 1, 11)>;
+			bias-pull-up;
+		};
+	};
+
+	uart30_vcom0_sleep: uart30_vcom0_sleep {
+		group1 {
+			psels = <NRF_PSEL(UART_TX, 1, 10)>,
+				<NRF_PSEL(UART_RX, 1, 11)>;
+			low-power-enable;
+		};
+	};
+
+	/* MX25R6435F: SCK=P2.06, MISO=P2.08, MOSI=P2.09, nCS=P2.10. */
+	spi00_flash_default: spi00_flash_default {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 6)>,
+				<NRF_PSEL(SPIM_MISO, 2, 8)>,
+				<NRF_PSEL(SPIM_MOSI, 2, 9)>;
+		};
+	};
+
+	spi00_flash_sleep: spi00_flash_sleep {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 6)>,
+				<NRF_PSEL(SPIM_MISO, 2, 8)>,
+				<NRF_PSEL(SPIM_MOSI, 2, 9)>;
+			low-power-enable;
+		};
+	};
+
+	/* nRF7002: SCK=P2.00, MISO=P2.01, MOSI=P2.02, nCS=P2.05. */
+	spi21_nrf7002_default: spi21_nrf7002_default {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 0)>,
+				<NRF_PSEL(SPIM_MISO, 2, 1)>,
+				<NRF_PSEL(SPIM_MOSI, 2, 2)>;
+		};
+	};
+
+	spi21_nrf7002_sleep: spi21_nrf7002_sleep {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 2, 0)>,
+				<NRF_PSEL(SPIM_MISO, 2, 1)>,
+				<NRF_PSEL(SPIM_MOSI, 2, 2)>;
+			low-power-enable;
+		};
+	};
+};

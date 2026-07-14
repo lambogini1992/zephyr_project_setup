@@ -1,0 +1,17 @@
+# T2D workspace manifest. The SDK manifest supplies Zephyr and all NCS
+# dependencies when `west update` is run.
+manifest:
+  version: "0.13"
+
+  projects:
+    - name: nrf
+      url: https://github.com/nrfconnect/sdk-nrf
+      path: sdk-nrf
+      revision: v3.4.0
+      import: true
+
+  self:
+    path: .
+    # Keep local dependency overrides separate from the SDK manifest.
+    import:
+      - patches.yml

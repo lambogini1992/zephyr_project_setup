@@ -1,0 +1,6 @@
+board:
+  name: t2d_tracker
+  full_name: T2D Tracker (nRF54L15)
+  vendor: t2d
+  socs:
+    - name: nrf54l15

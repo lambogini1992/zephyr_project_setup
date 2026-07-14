@@ -1,0 +1,35 @@
+# Generated build output and accidental root-level dependency checkouts.
+.west/
+build/
+bootloader/
+modules/
+nrfxlib/
+sdk-nrf/
+test/
+tools/
+zephyr/
+
+# All external build dependencies belong here. Only the nested ignore file is
+# tracked; West metadata, the Python environment, SDK, and source checkouts
+# remain clean and disposable.
+/dependencies/*
+!/dependencies/.gitignore
+
+# Project-owned Zephyr module shim. Keep every other local dependency path
+# ignored even though the shim uses conventional Zephyr directory names.
+!modules/
+modules/*
+!modules/modules.cmake
+!zephyr/
+zephyr/*
+!zephyr/module.yml
+
+# Host/editor artifacts.
+.cache/
+__pycache__/
+*.py[cod]
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
